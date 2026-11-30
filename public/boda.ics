@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Boda Paula y Enrique//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:boda-paula-enrique-20270605
+DTSTAMP:20261126T000000Z
+DTSTART:20270605T163000Z
+DTEND:20270606T000000Z
+SUMMARY:Boda de Paula y Enrique
+LOCATION:Iglesia de San Sebastián\, El Porvenir\, Sevilla
+DESCRIPTION:Ceremonia a las 18:30 en la Iglesia de San Sebastián. Después\, cóctel\, cena y fiesta en la Hacienda San Juan del Hornillo (Dos Hermanas).
+END:VEVENT
+END:VCALENDAR

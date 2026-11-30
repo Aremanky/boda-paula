@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paula &amp; Enrique · 5 de junio de 2027</title>
+<meta name="description" content="Nos casamos el 5 de junio de 2027 en Sevilla. Aquí tenéis el programa, los lugares y la confirmación de asistencia.">
+<meta name="theme-color" content="#F8F3EC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Paula &amp; Enrique · 5 · 6 · 2027">
+<meta property="og:description" content="Nos casamos en Sevilla y queremos celebrarlo contigo.">
+<meta property="og:url" content="__URL__/">
+<meta property="og:image" content="__URL__/img/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/ibarra-real-nova-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/portada-600.jpg" as="image">
+<link rel="stylesheet" href="css/estilos.css">
+<script src="js/app.js" defer></script>
+</head>
+<body class="intro-on">
+
+<!-- ═════════ ENTRADA: el mayordomo trae la carta ═════════
+     Mientras no exista intro/intro.json (el vídeo de Blender), se ve la bandeja animada. -->
+<div class="intro" id="intro">
+  <div class="intro-room" aria-hidden="true"><span class="glow"></span></div>
+  <video class="intro-video" id="introVideo" muted playsinline preload="auto" hidden></video>
+  <button class="intro-hotspot" id="introHotspot" type="button" hidden aria-label="Coger la carta"></button>
+  <div class="carrier" id="carrier">
+    <svg class="arm" viewBox="0 0 600 200" aria-hidden="true">
+      <defs>
+        <linearGradient id="manga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5054"/><stop offset=".3" stop-color="#2a1e20"/><stop offset="1" stop-color="#0f0b0c"/></linearGradient>
+        <linearGradient id="guante" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf9"/><stop offset="1" stop-color="#e3ddd3"/></linearGradient>
+      </defs>
+      <path d="M600 84C520 90 420 102 334 112L322 182C412 180 520 174 600 172Z" fill="url(#manga)"/>
+      <path d="M600 86C520 92 420 104 336 114" fill="none" stroke="#8d7378" stroke-opacity=".6" stroke-width="2"/>
+      <path d="M336 110L300 114 290 184 324 182Z" fill="#f3eee6"/>
+      <circle cx="311" cy="148" r="4.5" fill="#c9a55a"/>
+      <path d="M302 116C262 112 200 104 146 98 116 95 100 110 118 122 160 138 232 158 294 176Z" fill="url(#guante)" stroke="#d6cfc4"/>
+    </svg>
+    <svg class="tray" viewBox="0 0 520 190" aria-hidden="true">
+      <defs>
+        <linearGradient id="borde" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6f6f6d"/><stop offset=".22" stop-color="#e9e9e6"/><stop offset=".5" stop-color="#8d8d8a"/><stop offset=".78" stop-color="#f4f4f1"/><stop offset="1" stop-color="#5d5d5b"/></linearGradient>
+        <radialGradient id="plato" cx=".42" cy=".38" r=".75"><stop offset="0" stop-color="#fbfbf9"/><stop offset=".55" stop-color="#d2d2cf"/><stop offset="1" stop-color="#9c9c99"/></radialGradient>
+        <filter id="difuso"><feGaussianBlur stdDeviation="8"/></filter>
+      </defs>
+      <ellipse cx="260" cy="166" rx="225" ry="18" fill="#000" opacity=".45" filter="url(#difuso)"/>
+      <ellipse cx="260" cy="103" rx="250" ry="77" fill="#4e4e4c"/>
+      <ellipse cx="260" cy="95" rx="250" ry="77" fill="url(#borde)"/>
+      <ellipse cx="260" cy="95" rx="232" ry="70" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+      <ellipse cx="260" cy="95" rx="214" ry="62" fill="url(#plato)"/>
+      <path d="M86 70C130 42 210 30 270 31" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    </svg>
+    <div class="env-wrap" id="envWrap">
+      <div class="env" id="env" role="button" tabindex="0" aria-label="Abrir la invitación">
+        <div class="env-back"></div>
+        <div class="env-card"><img src="img/portada-600.jpg" width="600" height="1066" alt=""></div>
+        <div class="env-front"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal"><span>P&amp;E</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="intro-hint" id="introHint">Tienes una carta.<br>Tócala para abrirla.</p>
+  <button class="intro-skip" id="introSkip" type="button">Entrar sin animación</button>
+</div>
+
+<main id="contenido">
+
+  <header class="hero" id="inicio">
+    <h1 class="sr-only">Paula y Enrique se casan el 5 de junio de 2027 en Sevilla</h1>
+    <div class="hero-card" id="heroCard">
+      <img src="img/portada.jpg" width="941" height="1672" fetchpriority="high"
+           alt="Invitación de Paula y Enrique para el 5 de junio de 2027, con claveles rojos y azulejos sevillanos">
+    </div>
+    <div class="petals" id="petals" aria-hidden="true"></div>
+    <button class="btn-song" id="songBtn" type="button" hidden aria-pressed="false">
+      <span class="song-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="song-txt">Escuchar nuestra canción</span>
+    </button>
+    <div class="countdown" id="countdown" role="timer" aria-label="Tiempo que falta para la boda">
+      <div><b data-u="d">—</b><span>días</span></div>
+      <div><b data-u="h">—</b><span>horas</span></div>
+      <div><b data-u="m">—</b><span>minutos</span></div>
+      <div><b data-u="s">—</b><span>segundos</span></div>
+    </div>
+    <a class="link" id="calLink" href="boda.ics">Guardar la fecha en el calendario</a>
+  </header>
+
+  <div class="orn" aria-hidden="true"><img src="img/adorno.webp" width="54" height="56" alt=""></div>
+
+  <section class="sec" id="donde">
+    <p class="eyebrow">Dónde nos encontramos</p>
+    <h2>Dos lugares para recordar</h2>
+    <div class="venues">
+      <article class="venue">
+        <figure class="bloom illu"><img src="img/iglesia.webp" width="720" height="582" loading="lazy" alt="Acuarela de la Iglesia de San Sebastián"></figure>
+        <p class="venue-time">18:30 h · Ceremonia</p>
+        <h3 class="venue-name">Iglesia de San Sebastián</h3>
+        <p class="venue-place">La Paz · El Porvenir, Sevilla</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Iglesia%20de%20San%20Sebasti%C3%A1n%2C%20El%20Porvenir%2C%20Sevilla">Ver ubicación en Google Maps</a>
+      </article>
+      <article class="venue">
+        <figure class="bloom illu"><img src="img/hacienda.webp" width="720" height="486" loading="lazy" alt="Acuarela de la Hacienda San Juan del Hornillo"></figure>
+        <p class="venue-time">20:00 h aprox. · Cóctel</p>
+        <h3 class="venue-name">Hacienda San Juan del Hornillo</h3>
+        <p class="venue-place">Dos Hermanas · Sevilla</p>
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Hacienda%20San%20Juan%20del%20Hornillo%2C%20Dos%20Hermanas">Ver ubicación en Google Maps</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- Se rellena solo si se entra con el enlace de la preboda -->
+  <section class="sec sec-preboda" id="preboda" hidden></section>
+
+  <div class="orn" aria-hidden="true"><img src="img/adorno.webp" width="54" height="56" alt=""></div>
+
+  <section class="sec" id="programa">
+    <p class="eyebrow">El gran día</p>
+    <h2>Programa de la celebración</h2>
+    <p class="sub">Los horarios del cóctel y la cena son aproximados.</p>
+    <ol class="timeline" id="timeline">
+      <li class="tl"><figure class="bloom"><img src="img/iglesia.webp" width="720" height="582" loading="lazy" alt=""></figure>
+        <div class="tl-txt"><p class="tl-time">18:30</p><h3>Ceremonia religiosa</h3><p>Iglesia de San Sebastián</p></div></li>
+      <li class="tl"><figure class="bloom"><img src="img/vineta-a.webp" width="390" height="206" loading="lazy" alt=""></figure>
+        <div class="tl-txt"><p class="tl-time">20:00 aprox.</p><h3>Cóctel</h3><p>Hacienda San Juan del Hornillo</p></div></li>
+      <li class="tl"><figure class="bloom"><img src="img/vineta-b.webp" width="365" height="204" loading="lazy" alt=""></figure>
+        <div class="tl-txt"><p class="tl-time">22:30 aprox.</p><h3>Cena</h3><p>En la hacienda</p></div></li>
+      <li class="tl"><figure class="bloom"><img src="img/vineta-c.webp" width="384" height="200" loading="lazy" alt=""></figure>
+        <div class="tl-txt"><p class="tl-time">Después</p><h3>¡Empieza la fiesta!</h3><p>Música, baile y celebración</p></div></li>
+    </ol>
+    <p class="closing">Qué ganas de celebrarlo con vosotros</p>
+  </section>
+
+  <div class="orn" aria-hidden="true"><img src="img/adorno.webp" width="54" height="56" alt=""></div>
+
+  <section class="sec" id="fotos">
+    <p class="eyebrow">Recuerdos compartidos</p>
+    <h2>Nuestras fotos</h2>
+    <p class="body-c">Un poco de nuestra historia mientras llega el gran día.</p>
+    <div class="gallery gallery-pareja" id="galPareja"></div>
+
+    <div class="guest-photos" id="guestPhotos">
+      <h3 class="h-sub">Vuestras fotos</h3>
+      <p class="body-c">Queremos guardar también los momentos que viváis vosotros. Subid aquí las fotos de la boda: las verán los novios y el resto de invitados.</p>
+      <div class="upload" id="uploadBox">
+        <label class="field field-inline">Tu nombre (opcional)<input id="fotoNombre" maxlength="60" autocomplete="given-name"></label>
+        <label class="btn btn-file">Subir mis fotos<input id="fotoInput" type="file" accept="image/*" multiple></label>
+        <p class="form-msg" id="fotoMsg" role="status"></p>
+      </div>
+      <div class="gallery gallery-guests" id="galInvitados"></div>
+      <button class="link" id="masFotos" type="button" hidden>Ver más fotos</button>
+    </div>
+  </section>
+
+  <div class="orn" aria-hidden="true"><img src="img/adorno.webp" width="54" height="56" alt=""></div>
+
+  <section class="sec" id="musica">
+    <p class="eyebrow">La banda sonora</p>
+    <h2>Propón una canción</h2>
+    <p class="lead">Queremos que la fiesta también tenga vuestra música. ¿Qué canción no puede faltar?</p>
+    <svg class="note-ico" viewBox="0 0 48 56" aria-hidden="true"><path d="M18 8l26-6v34a8 8 0 1 1-4-6.9V12.5L22 16.6V44a8 8 0 1 1-4-6.9z" fill="currentColor"/></svg>
+
+    <div class="music card" id="musicBox" hidden>
+      <label class="search">
+        <span class="sr-only">Busca una canción o un artista</span>
+        <input id="songQ" type="search" placeholder="Busca una canción o pega un enlace de YouTube" autocomplete="off" enterkeyhint="search">
+      </label>
+      <ul class="tracks" id="songResults" aria-live="polite"></ul>
+      <div class="suggest" id="songSuggest" hidden>
+        <p class="suggest-title" id="suggestTitle">Ideas para la pista</p>
+        <ul class="tracks" id="suggestList"></ul>
+      </div>
+      <label class="field field-inline">Tu nombre (opcional)<input id="songNombre" maxlength="60" autocomplete="given-name"></label>
+      <p class="form-msg" id="songMsg" role="status"></p>
+      <button class="link" id="manualOpen" type="button">¿No aparece? Escríbela a mano</button>
+      <p class="source-note" id="songSource" hidden></p>
+    </div>
+
+    <form class="card form" id="songForm" novalidate>
+      <p class="small form-title">Tu propuesta</p>
+      <label class="field">Nombre de la canción<input name="titulo" maxlength="120" required></label>
+      <label class="field">Artista<input name="artista" maxlength="120"></label>
+      <label class="field">Tu nombre (opcional)<input name="nombre" maxlength="60" autocomplete="given-name"></label>
+      <button class="btn" type="submit">Enviar propuesta</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+
+    <div class="playlist" id="playlistBox" hidden>
+      <p class="h-sub">Ya están en la lista</p>
+      <ul class="tracks tracks-mini" id="recentList"></ul>
+      <a class="btn btn-ghost" id="playlistLink" target="_blank" rel="noopener" href="#" hidden>Escuchar la lista en YouTube</a>
+    </div>
+    <p class="closing">¡Queremos una pista llena!</p>
+  </section>
+
+  <div class="orn" aria-hidden="true"><img src="img/adorno.webp" width="54" height="56" alt=""></div>
+
+  <section class="sec" id="confirmar">
+    <p class="eyebrow">Confirmación de asistencia</p>
+    <h2>¿Nos acompañas?</h2>
+    <p class="body-c">Nos haría muchísima ilusión contar contigo. Confírmanos tu asistencia y cualquier necesidad especial.</p>
+    <form class="card form tiled" id="rsvpForm" novalidate>
+      <label class="field">Nombre y apellidos<input name="nombre" autocomplete="name" maxlength="120" required></label>
+      <fieldset class="choice">
+        <legend>¿Asistirás a la boda?</legend>
+        <label><input type="radio" name="asiste" value="si"><span>Sí, allí estaré</span></label>
+        <label><input type="radio" name="asiste" value="no"><span>No podré asistir</span></label>
+      </fieldset>
+      <div class="only-si">
+        <label class="field">Acompañante (si corresponde)<input name="acompanante" maxlength="160" autocomplete="off"></label>
+        <label class="field">Alergias o intolerancias<input name="alergias" maxlength="300" autocomplete="off"></label>
+      </div>
+      <label class="field">Un mensaje para nosotros (opcional)<textarea name="mensaje" rows="3" maxlength="600"></textarea></label>
+      <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn" type="submit">Enviar confirmación</button>
+      <p class="form-msg" role="status"></p>
+    </form>
+
+    <div class="faq">
+      <h3 class="h-sub">Preguntas frecuentes</h3>
+      <details><summary>Dress code</summary><p data-t="dressCode">Elegante / de cóctel.</p></details>
+      <details><summary>Niños</summary><p data-t="ninos">Información pendiente de concretar.</p></details>
+      <details><summary>Autobús y aparcamiento</summary><p data-t="autobus">Detalles pendientes de confirmar.</p></details>
+      <details><summary>Regalo</summary><p data-t="regalo">Vuestra presencia es lo más importante. Más abajo tenéis la información del regalo.</p></details>
+    </div>
+  </section>
+
+  <div class="orn" aria-hidden="true"><img src="img/adorno.webp" width="54" height="56" alt=""></div>
+
+  <section class="sec" id="regalo">
+    <p class="eyebrow">Un pequeño detalle</p>
+    <h2>Vuestra presencia <span class="h2-it">es nuestro mejor regalo</span></h2>
+    <p class="body-c">Lo más importante para nosotros es compartir este día con vosotros. Si además queréis tener un detalle, os dejamos aquí nuestro número de cuenta.</p>
+    <div class="gift" id="gift">
+      <svg class="gift-env" viewBox="0 0 120 84" aria-hidden="true">
+        <rect x="3" y="3" width="114" height="78" rx="5" fill="#fffdf9" stroke="currentColor" stroke-width="2.5"/>
+        <path d="M5 6l55 40L115 6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+      <p class="small">Datos bancarios</p>
+      <p class="iban" id="iban">Muy pronto</p>
+      <p class="small" id="titular" hidden></p>
+      <button class="btn" id="copyIban" type="button" hidden>Copiar número de cuenta</button>
+      <p class="form-msg" id="ibanMsg" role="status"></p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <img class="foot-flowers" src="img/claveles.webp" width="560" height="613" loading="lazy" alt="">
+    <p class="eyebrow">¡Muchísimas gracias!</p>
+    <p class="sign">Paula &amp; Enrique</p>
+    <p class="sign-date">5 · 6 · 2027</p>
+  </footer>
+</main>
+
+<button class="music-fab" id="musicFab" type="button" hidden aria-pressed="false" aria-label="Música de fondo">
+  <span class="song-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+
+<dialog class="lightbox" id="lightbox" aria-label="Foto ampliada">
+  <p class="lb-cap" id="lbCap"></p>
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Foto anterior">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Foto siguiente">›</button>
+  <button class="lb-close" id="lbClose" type="button">Cerrar</button>
+</dialog>
+</body>
+</html>

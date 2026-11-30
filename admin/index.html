@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel de los novios · Paula &amp; Enrique</title>
+<link rel="icon" href="/img/icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/admin/admin.css">
+<script src="/admin/admin.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <p class="kicker">Paula &amp; Enrique</p>
+    <h1>Panel de los novios</h1>
+  </div>
+  <a class="ghost" href="/#contenido" target="_blank" rel="noopener">Ver la web</a>
+</header>
+
+<section class="stats" id="stats" aria-label="Resumen"></section>
+
+<nav class="tabs" role="tablist">
+  <a href="#invitados" role="tab">Invitados</a>
+  <a href="#preboda" role="tab">Preboda</a>
+  <a href="#musica" role="tab">Canciones</a>
+  <a href="#fotos" role="tab">Fotos</a>
+  <a href="#ajustes" role="tab">Ajustes</a>
+</nav>
+
+<main>
+  <section class="panel" id="p-invitados">
+    <div class="bar">
+      <input type="search" id="qInv" placeholder="Buscar por nombre o alergia">
+      <select id="fInv"><option value="">Todos</option><option value="si">Vienen</option><option value="no">No vienen</option></select>
+      <a class="ghost" href="/admin/api/csv/rsvp">Descargar para Excel</a>
+    </div>
+    <p class="hint">Si alguien confirma dos veces con el mismo nombre, cuenta su última respuesta y la anterior sale tachada.</p>
+    <div class="table-wrap"><table id="tInv"></table></div>
+  </section>
+
+  <section class="panel" id="p-preboda">
+    <div class="box">
+      <h2>Enlace de la preboda</h2>
+      <p>La sección de la preboda solo aparece a quien entra con este enlace. Mándalo únicamente a sus invitados.</p>
+      <div class="bar"><input id="prebodaLink" readonly><button type="button" id="copyPreboda">Copiar</button><button type="button" class="ghost" id="newPreboda">Cambiar enlace</button></div>
+    </div>
+    <div class="bar"><a class="ghost" href="/admin/api/csv/preboda">Descargar para Excel</a></div>
+    <div class="table-wrap"><table id="tPre"></table></div>
+  </section>
+
+  <section class="panel" id="p-musica">
+    <div class="box" id="ytBox"></div>
+    <div class="bar"><a class="ghost" href="/admin/api/csv/canciones">Descargar para Excel</a></div>
+    <ul class="songs" id="songs"></ul>
+  </section>
+
+  <section class="panel" id="p-fotos">
+    <div class="box">
+      <h2>Nuestras fotos</h2>
+      <p>Las que salen en la sección «Nuestras fotos» de la web, en el orden en que las subáis.</p>
+      <label class="button">Subir fotos<input type="file" id="upPareja" accept="image/*" multiple></label>
+      <p class="msg" id="upMsg" role="status"></p>
+      <div class="grid" id="gPareja"></div>
+    </div>
+    <div class="box">
+      <h2>Fotos de los invitados</h2>
+      <label class="check"><input type="checkbox" id="optSubida"> Los invitados pueden subir fotos</label>
+      <label class="check"><input type="checkbox" id="optModerar"> Revisar cada foto antes de que salga en la web</label>
+      <div class="bar"><a class="ghost" href="/admin/api/fotos.zip?tipo=invitados">Descargar todas (zip)</a><a class="ghost" href="/admin/api/fotos.zip?tipo=todas">Descargar también las nuestras</a></div>
+      <div class="grid" id="gInv"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-ajustes">
+    <form class="box form" id="fAjustes">
+      <h2>Regalo</h2>
+      <label>Número de cuenta (IBAN)<input name="iban" placeholder="ES00 0000 0000 0000 0000 0000"></label>
+      <label>Titulares (opcional)<input name="titular" placeholder="Paula … y Enrique …"></label>
+      <h2>Preguntas frecuentes</h2>
+      <label>Dress code<textarea name="t.dressCode" rows="2"></textarea></label>
+      <label>Niños<textarea name="t.ninos" rows="2"></textarea></label>
+      <label>Autobús y aparcamiento<textarea name="t.autobus" rows="3"></textarea></label>
+      <label>Regalo<textarea name="t.regalo" rows="2"></textarea></label>
+      <h2>Preboda</h2>
+      <label>Hora<input name="t.prebodaHora"></label>
+      <label>Sitio<input name="t.prebodaLugar"></label>
+      <label>Zona<input name="t.prebodaZona"></label>
+      <label>Enlace de Google Maps (opcional)<input name="t.prebodaMapa" placeholder="https://maps.app.goo.gl/…"></label>
+      <label>Nota<textarea name="t.prebodaNota" rows="2"></textarea></label>
+      <button type="submit">Guardar cambios</button>
+      <p class="msg" role="status"></p>
+    </form>
+  </section>
+</main>
+</body>
+</html>

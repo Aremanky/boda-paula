@@ -1,0 +1,35 @@
+<!-- Sección de la preboda. Solo se envía a quien abre la web con el enlace especial (?p=…).
+     Los textos entre {{llaves}} se cambian desde el panel, en «Ajustes». -->
+<p class="eyebrow">Viernes, 4 de junio de 2027</p>
+<h2>La preboda</h2>
+<p class="lead">¡Empezamos a celebrarlo antes!</p>
+<p class="body-c">Nos encantará reunirnos la víspera de la boda para compartir un rato juntos y brindar con quienes nos acompañéis.</p>
+<figure class="bloom illu sevilla">
+  <img src="img/sevilla.webp" width="720" height="560" alt="Acuarela del centro de Sevilla, con la Giralda" loading="lazy">
+</figure>
+<p class="venue-time">{{prebodaHora}}</p>
+<h3 class="venue-name">{{prebodaLugar}}</h3>
+<p class="venue-place">{{prebodaZona}}</p>
+<!--si:prebodaMapa--><a class="btn" href="{{prebodaMapa}}" target="_blank" rel="noopener">Ver ubicación en Google Maps</a><!--/si-->
+<p class="note">{{prebodaNota}}</p>
+
+<form class="card form" id="prebodaForm" novalidate>
+  <h3>Confirmación de la preboda</h3>
+  <p class="small">Solo para quienes habéis recibido este enlace.</p>
+  <label class="field">Nombre y apellidos
+    <input name="nombre" autocomplete="name" maxlength="120" required>
+  </label>
+  <fieldset class="choice">
+    <legend>¿Vendrás a la preboda?</legend>
+    <label><input type="radio" name="asiste" value="si"><span>Sí, allí estaré</span></label>
+    <label><input type="radio" name="asiste" value="no"><span>No podré ir</span></label>
+  </fieldset>
+  <label class="field only-si">¿Cuántos seréis contándote a ti?
+    <input name="personas" type="number" min="1" max="12" value="1" inputmode="numeric">
+  </label>
+  <input class="hp" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit">Confirmar la preboda</button>
+  <p class="form-msg" role="status"></p>
+</form>
+<p class="sign">Paula &amp; Enrique</p>
+<p class="sign-date">4 · 6 · 2027</p>

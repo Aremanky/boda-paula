@@ -1,0 +1,2 @@
+Aquí va la canción de fondo con el nombre cancion.mp3.
+Mientras no esté, los botones de música no aparecen. Suena al abrir la carta (con un toque, como piden los navegadores) y se puede parar con el botón redondo.

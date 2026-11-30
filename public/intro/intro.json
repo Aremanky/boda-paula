@@ -1,0 +1,28 @@
+{
+  "vertical": {
+    "src": "intro/mayordomo-vertical.mp4",
+    "poster": "intro/mayordomo-vertical.jpg",
+    "ancho": 1080,
+    "alto": 1920,
+    "tiempoCarta": 9.3,
+    "carta": {
+      "x": 55.1,
+      "y": 57.6,
+      "w": 45.1,
+      "h": 13.0
+    }
+  },
+  "horizontal": {
+    "src": "intro/mayordomo-horizontal.mp4",
+    "poster": "intro/mayordomo-horizontal.jpg",
+    "ancho": 1920,
+    "alto": 1080,
+    "tiempoCarta": 9.3,
+    "carta": {
+      "x": 51.6,
+      "y": 57.6,
+      "w": 14.3,
+      "h": 13.0
+    }
+  }
+}

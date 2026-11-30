@@ -1,0 +1,9 @@
+{
+  "name": "boda-paula-enrique",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Web de la boda de Paula y Enrique: confirmaciones, preboda, fotos y canciones en una lista de YouTube",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,16 @@
+services:
+  boda:
+    build: .
+    container_name: boda-paula
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: "8081"
+    ports:
+      - "8081:8081"
+    volumes:
+      - datos:/app/data            # confirmaciones, fotos, canciones y ajustes
+      - ./public:/app/public:ro    # cambiar la canción, el vídeo o los textos sin reconstruir
+      - ./privado:/app/privado:ro
+volumes:
+  datos:

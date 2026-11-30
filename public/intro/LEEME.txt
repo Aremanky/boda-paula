@@ -1,0 +1,15 @@
+Vídeo de la entrada (el mayordomo con la carta)
+
+- mayordomo-vertical.mp4 / .jpg   → móviles (1080×1920)
+- mayordomo-horizontal.mp4 / .jpg → ordenadores (1920×1080, el vertical centrado sobre fondo desenfocado)
+- intro.json → qué vídeo usar y dónde está la carta en el último fotograma para poder tocarla.
+
+Formato de intro.json:
+  "carta": { "x", "y", "w", "h" } → centro y tamaño de la zona tocable, en % del fotograma.
+  "tiempoCarta" → segundo en el que la carta ya se puede tocar (si no, al acabar el vídeo).
+
+Si intro.json se deja como {} la web vuelve a la bandeja animada hecha con CSS.
+
+El proyecto de Blender (escena, scripts y modelos) está en Descargas\boda-intro:
+  scripts\build.py   monta la escena completa (salón, mayordomo, bandeja, luces, cámara)
+  scripts\encode.sh  codifica los fotogramas y genera intro.json
